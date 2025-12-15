@@ -1,20 +1,16 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# コードリーディング＆バグ修正学習アプリ
 
-This contains everything you need to run your app locally.
+主要プログラミング言語で「コードリーディング力」と「アーキテクチャ理解」を鍛えるWeb学習アプリです。
+初級〜中級エンジニア向けに、穴埋め・選択・記述式問題やバグ修正問題を通じて実践的に学べます。
 
-View your app in AI Studio: https://ai.studio/apps/drive/1hLB8kU_OqoYdVPA33pI_M6gLnThSRwkI
+## 主な機能
+- コードリーディング道場（問題演習・解説）
+- バグ殺しマフィア（バグ修正・テスト）
+- 進捗・ランキング管理
+- OAuthログイン対応
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 開発・動作方法
+1. 依存関係インストール: `npm install`
+2. 開発サーバー起動: `npm run dev`
+3. ビルド: `npm run build`
