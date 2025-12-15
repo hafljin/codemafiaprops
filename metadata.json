@@ -1,0 +1,5 @@
+{
+  "name": "CodeGym - Engineering Dojo",
+  "description": "A workout platform for engineers to improve code reading and architecture skills through Dojo (Reading) and Mafia (Bug Fixing) modes.",
+  "requestFramePermissions": []
+}
