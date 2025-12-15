@@ -78,7 +78,7 @@ export const CodeBlock: React.FC<{ code: string; language: string }> = ({ code, 
     <div className="relative group rounded-lg overflow-hidden border border-slate-700 bg-dark-950 my-4">
       <div className="flex items-center justify-between px-4 py-2 bg-dark-900 border-b border-slate-800 text-xs text-slate-400">
         <span>{language}</span>
-        <span className="opacity-0 group-hover:opacity-100 transition-opacity">Read-only</span>
+        <span className="opacity-0 group-hover:opacity-100 transition-opacity">閲覧のみ</span>
       </div>
       <pre className="p-4 overflow-x-auto text-sm font-mono text-slate-200 leading-relaxed">
         <code>{code.trim()}</code>

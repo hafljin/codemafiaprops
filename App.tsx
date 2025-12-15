@@ -4,7 +4,7 @@ import { Dashboard } from './components/Dashboard';
 import { DojoView, MafiaView } from './components/ProblemComponents';
 import { Button } from './components/ui/LayoutComponents';
 import { MOCK_PROBLEMS, MOCK_USER_PROGRESS } from './constants';
-import { Problem, ProblemType, UserProgress } from './types';
+import { Problem, ProblemType, UserProgress, Language } from './types';
 import { getProblems, getProgress } from './services/mockApi';
 
 // Simple "Router" State
@@ -16,6 +16,7 @@ export default function App() {
   const [problems, setProblems] = useState<Problem[]>([]);
   const [currentProblemIndex, setCurrentProblemIndex] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [selectedLanguage, setSelectedLanguage] = useState<Language | 'ALL'>('ALL');
 
   // Initial Data Load
   useEffect(() => {
@@ -41,22 +42,31 @@ export default function App() {
     // Reset problem index when entering a mode
     if (view !== 'dashboard') {
       const modeType = view === 'dojo' ? ProblemType.READING : ProblemType.BUGFIX;
-      const firstIndex = problems.findIndex(p => p.type === modeType);
-      setCurrentProblemIndex(firstIndex >= 0 ? firstIndex : 0);
+      // 言語フィルタも考慮
+      const filtered = problems.filter(p => p.type === modeType && (selectedLanguage === 'ALL' || p.language === selectedLanguage));
+      if (filtered.length > 0) {
+        const firstIndex = problems.findIndex(p => p.id === filtered[0].id);
+        setCurrentProblemIndex(firstIndex);
+      } else {
+        setCurrentProblemIndex(0);
+      }
     }
     setCurrentView(view);
   };
 
   const handleNextProblem = () => {
-    // Find next problem of same type
+    // Find next problem of same type and language
     const currentProblem = problems[currentProblemIndex];
-    const nextIndex = problems.findIndex((p, idx) => idx > currentProblemIndex && p.type === currentProblem.type);
-    
+    const nextIndex = problems.findIndex((p, idx) =>
+      idx > currentProblemIndex &&
+      p.type === currentProblem.type &&
+      (selectedLanguage === 'ALL' || p.language === selectedLanguage)
+    );
     if (nextIndex !== -1) {
       setCurrentProblemIndex(nextIndex);
     } else {
       // Finished all problems of this type
-      alert("All problems completed! Returning to dashboard.");
+      alert("すべての問題が完了しました！ダッシュボードに戻ります。");
       setCurrentView('dashboard');
     }
   };
@@ -66,13 +76,19 @@ export default function App() {
       <div className="min-h-screen bg-dark-950 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-slate-400 font-mono text-sm animate-pulse">Initializing Environment...</p>
+          <p className="text-slate-400 font-mono text-sm animate-pulse">環境を初期化中...</p>
         </div>
       </div>
     );
   }
 
-  const currentProblem = problems[currentProblemIndex];
+  // フィルタ済み問題リスト
+  const filteredProblems = problems.filter(p =>
+    (currentView === 'dojo' ? p.type === ProblemType.READING :
+      currentView === 'mafia' ? p.type === ProblemType.BUGFIX : true)
+    && (selectedLanguage === 'ALL' || p.language === selectedLanguage)
+  );
+  const currentProblem = filteredProblems.find((_, idx) => idx === (currentProblemIndex - problems.findIndex(p => p.id === filteredProblems[0]?.id))) || filteredProblems[0];
 
   return (
     <div className="min-h-screen bg-dark-950 text-slate-200 font-sans selection:bg-brand-500/30">
@@ -108,10 +124,26 @@ export default function App() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
+        {/* 言語選択ドロップダウン */}
+        {(currentView === 'dojo' || currentView === 'mafia') && (
+          <div className="mb-6 flex items-center gap-4">
+            <label htmlFor="lang-select" className="text-sm text-slate-400">プログラミング言語：</label>
+            <select
+              id="lang-select"
+              value={selectedLanguage}
+              onChange={e => setSelectedLanguage(e.target.value as Language | 'ALL')}
+              className="bg-dark-900 border border-slate-700 rounded px-3 py-1 text-slate-200"
+            >
+              <option value="ALL">すべて</option>
+              {Object.values(Language).map(lang => (
+                <option key={lang} value={lang}>{lang}</option>
+              ))}
+            </select>
+          </div>
+        )}
         {currentView === 'dashboard' && progress && (
           <Dashboard progress={progress} onNavigate={handleNavigate} />
         )}
-
         {currentView === 'dojo' && currentProblem && (
           <DojoView 
             problem={currentProblem} 
@@ -119,7 +151,6 @@ export default function App() {
             onNext={handleNextProblem}
           />
         )}
-
         {currentView === 'mafia' && currentProblem && (
           <MafiaView 
             problem={currentProblem} 

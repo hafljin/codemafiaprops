@@ -34,7 +34,7 @@ export const DojoView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext }
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <Button variant="ghost" onClick={onBack} className="pl-0 gap-2">
-          <ArrowLeft size={16} /> Back
+          <ArrowLeft size={16} /> 戻る
         </Button>
         <div className="flex gap-2">
           <Badge color="blue">{problem.language}</Badge>
@@ -49,7 +49,7 @@ export const DojoView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext }
         <CodeBlock code={problem.codeSnippet} language={problem.language} />
 
         <div className="mt-8 space-y-3">
-          <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">Select Answer</h3>
+          <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">解答を選択</h3>
           {problem.options?.map((option, idx) => (
             <div 
               key={idx}
@@ -80,11 +80,11 @@ export const DojoView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext }
         <div className="mt-8 flex justify-end">
           {!submitted ? (
             <Button onClick={handleSubmit} disabled={selectedOption === null} isLoading={loading} className="w-full md:w-auto">
-              Submit Answer
+              解答する
             </Button>
           ) : (
             <Button onClick={onNext} variant="secondary" className="w-full md:w-auto">
-              Next Problem
+              次の問題へ
             </Button>
           )}
         </div>
@@ -93,7 +93,7 @@ export const DojoView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext }
       {submitted && (
         <Card className={`border-l-4 ${isCorrect ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
           <h3 className={`font-bold mb-2 ${isCorrect ? 'text-emerald-400' : 'text-red-400'}`}>
-            {isCorrect ? 'Correct!' : 'Incorrect'}
+            {isCorrect ? '正解！' : '不正解'}
           </h3>
           <p className="text-slate-300 text-sm leading-relaxed">
             {problem.explanation}
@@ -126,10 +126,10 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <Button variant="ghost" onClick={onBack} className="pl-0 gap-2">
-          <ArrowLeft size={16} /> Retreat
+          <ArrowLeft size={16} /> 戻る
         </Button>
         <div className="flex gap-2">
-          <Badge color="red">Mafia Mode</Badge>
+          <Badge color="red">マフィアモード</Badge>
           <Badge color="blue">{problem.language}</Badge>
         </div>
       </div>
@@ -142,7 +142,7 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
             <p className="text-slate-400 text-sm">{problem.description}</p>
             {problem.hint && (
               <div className="mt-4 p-3 bg-blue-900/20 border border-blue-900/50 rounded text-xs text-blue-300">
-                <strong className="block mb-1">Intel Report (Hint):</strong>
+                <strong className="block mb-1">ヒント：</strong>
                 {problem.hint}
               </div>
             )}
@@ -151,11 +151,11 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
           <Card className="flex-grow flex flex-col bg-black">
              <div className="flex items-center gap-2 pb-2 mb-2 border-b border-slate-800 text-slate-400 text-xs">
                 <Terminal size={14} /> 
-                <span>Console Output</span>
+                <span>コンソール出力</span>
              </div>
              <div className="flex-grow font-mono text-sm overflow-auto text-slate-300">
                 {running ? (
-                  <span className="animate-pulse text-yellow-400">Running tests...</span>
+                  <span className="animate-pulse text-yellow-400">テスト実行中...</span>
                 ) : testResult ? (
                    <>
                     <div className={testResult.success ? 'text-emerald-400' : 'text-red-400'}>
@@ -168,7 +168,7 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
                     )}
                    </>
                 ) : (
-                  <span className="text-slate-600 italic">Ready to run tests.</span>
+                  <span className="text-slate-600 italic">テストを実行できます。</span>
                 )}
              </div>
           </Card>
@@ -180,10 +180,10 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
             <span className="text-xs text-slate-400 font-mono">editor.tsx</span>
             <div className="flex gap-2">
               <Button size="sm" variant="secondary" onClick={() => setCode(problem.codeSnippet)}>
-                <RefreshCw size={14} className="mr-1"/> Reset
+                <RefreshCw size={14} className="mr-1"/> リセット
               </Button>
               <Button size="sm" variant="primary" onClick={handleRunTests} isLoading={running}>
-                <Play size={14} className="mr-1"/> Run Tests
+                <Play size={14} className="mr-1"/> テスト実行
               </Button>
             </div>
           </div>
@@ -195,9 +195,9 @@ export const MafiaView: React.FC<ProblemViewProps> = ({ problem, onBack, onNext 
           />
           {testResult?.success && (
              <div className="p-4 bg-emerald-900/20 border-t border-emerald-900/50 flex justify-between items-center">
-               <span className="text-emerald-400 text-sm font-medium">Mission Complete</span>
+               <span className="text-emerald-400 text-sm font-medium">ミッション完了</span>
                <Button size="sm" onClick={onNext} variant="outline" className="border-emerald-500/50 text-emerald-400 hover:bg-emerald-900/30">
-                 Next Target
+                 次の問題へ
                </Button>
              </div>
           )}

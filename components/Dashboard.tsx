@@ -19,15 +19,15 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
             <Trophy className="w-6 h-6 text-brand-500" />
           </div>
           <span className="text-2xl font-bold text-white">{progress.rank}</span>
-          <span className="text-xs text-slate-400 uppercase tracking-wider">Current Rank</span>
+          <span className="text-xs text-slate-400 uppercase tracking-wider">ランク</span>
         </Card>
         
         <Card className="flex flex-col items-center justify-center p-4">
           <div className="p-3 bg-emerald-500/10 rounded-full mb-2">
             <Zap className="w-6 h-6 text-emerald-500" />
           </div>
-          <span className="text-2xl font-bold text-white">{progress.streakDays} Days</span>
-          <span className="text-xs text-slate-400 uppercase tracking-wider">Streak</span>
+          <span className="text-2xl font-bold text-white">{progress.streakDays}日</span>
+          <span className="text-xs text-slate-400 uppercase tracking-wider">連続達成日数</span>
         </Card>
 
         <Card className="flex flex-col items-center justify-center p-4">
@@ -35,7 +35,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
             <Code className="w-6 h-6 text-purple-500" />
           </div>
           <span className="text-2xl font-bold text-white">{progress.totalAnswered}</span>
-          <span className="text-xs text-slate-400 uppercase tracking-wider">Solved</span>
+          <span className="text-xs text-slate-400 uppercase tracking-wider">解答数</span>
         </Card>
 
         <Card className="flex flex-col items-center justify-center p-4">
@@ -43,7 +43,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
             <Activity className="w-6 h-6 text-amber-500" />
           </div>
           <span className="text-2xl font-bold text-white">{progress.xp}</span>
-          <span className="text-xs text-slate-400 uppercase tracking-wider">XP</span>
+          <span className="text-xs text-slate-400 uppercase tracking-wider">経験値</span>
         </Card>
       </div>
 
@@ -54,13 +54,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-4">
               <Code className="w-8 h-8 text-brand-400" />
-              <h2 className="text-xl font-bold text-white">Code Dojo</h2>
+              <h2 className="text-xl font-bold text-white">コードリーディング道場</h2>
             </div>
             <p className="text-slate-400 mb-6 h-12">
-              Train your eyes. Read code snippets and predict their output or behavior.
+              コードを読んで動作や出力を予想しよう。
             </p>
             <Button onClick={() => onNavigate('dojo')} className="w-full">
-              Enter Dojo
+              道場に入る
             </Button>
           </div>
         </Card>
@@ -70,13 +70,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-4">
               <Bug className="w-8 h-8 text-red-400" />
-              <h2 className="text-xl font-bold text-white">Bug Mafia</h2>
+              <h2 className="text-xl font-bold text-white">バグ殺しマフィア</h2>
             </div>
             <p className="text-slate-400 mb-6 h-12">
-              Hunt them down. Find logic errors and fix broken code implementations.
+              バグを見つけて修正しよう。
             </p>
             <Button onClick={() => onNavigate('mafia')} variant="danger" className="w-full">
-              Start Hunt
+              バグ修正に挑戦
             </Button>
           </div>
         </Card>
@@ -84,7 +84,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ progress, onNavigate }) =>
 
       {/* Activity Chart */}
       <Card>
-        <h3 className="text-lg font-semibold text-white mb-6">Weekly Activity</h3>
+        <h3 className="text-lg font-semibold text-white mb-6">週間アクティビティ</h3>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={progress.recentActivity}>
